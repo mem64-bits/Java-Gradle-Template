@@ -16,4 +16,5 @@ libs/managed/
 # OS
 .DS_Store
 Thumbs.db
-Projects/
+Projects/*
+!Projects/.gitkeep
