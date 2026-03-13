@@ -1,0 +1,19 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode
+
+# Libs (generated/managed dependencies)
+libs/custom/
+libs/external/
+libs/managed/
+
+# OS
+.DS_Store
+Thumbs.db
+Projects/

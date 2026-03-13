@@ -1,0 +1,13 @@
+[versions]
+oshi = "6.6.1"
+slf4j = "2.0.9"
+junit = "5.11.4"
+
+[libraries]
+# The Systems Diagnostics Engine
+oshi-core = { group = "com.github.oshi", name = "oshi-core", version.ref = "oshi" }
+# Minimal logging logic to prevent warnings
+slf4j-simple = { group = "org.slf4j", name = "slf4j-simple", version.ref = "slf4j" }
+
+# Ultimate Unit Testing Framework
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }
