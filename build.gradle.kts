@@ -224,3 +224,33 @@ tasks.register("buildAll") {
     group = "build"
     dependsOn(subprojects.mapNotNull { it.tasks.findByName("jar") ?: it.tasks.findByName("assemble") })
 }
+
+tasks.register<GradleBuild>("runProject") {
+    group = "application"
+    description = "Runs one runnable module. Use -Pmodule='project-path' (example: testing-helloworld)."
+
+    val moduleProvider = providers.gradleProperty("module")
+
+    doFirst {
+        val rawModule = moduleProvider.orNull?.trim().orEmpty()
+        if (rawModule.isEmpty()) {
+            throw GradleException(
+                "Missing module. Use -Pmodule='testing-helloworld' or -Pmodule=':testing-helloworld'."
+            )
+        }
+
+        val modulePath = if (rawModule.startsWith(":")) rawModule else ":$rawModule"
+        val targetProject = rootProject.findProject(modulePath)
+            ?: throw GradleException(
+                "Module '$modulePath' was not found. Run './gradlew projects' to list available modules."
+            )
+
+        if (targetProject.tasks.findByName("run") == null) {
+            throw GradleException(
+                "Module '$modulePath' is not runnable (no ':run' task). Build it with '$modulePath:jar' or choose an application module."
+            )
+        }
+
+        tasks = listOf("$modulePath:run")
+    }
+}
